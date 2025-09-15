@@ -36,5 +36,39 @@ namespace Finstro.Core.UnitTests
             ), Times.Once);
 
         }
+
+
+        [TestMethod]
+        public async Task WhenUpdateTask_ShouldSaveCorrectData()
+        {
+            var item = new UpdateTaskDto()
+            {
+                Title = "Test Title",
+                Description = "Test Description",
+                Status = Enums.TaskStatus.Done
+            };
+
+            Guid taskId = Guid.NewGuid();
+
+            var taskRepositoryMock = new Mock<ITaskRepository>();
+            taskRepositoryMock.Setup(x => x.GetById(taskId)).ReturnsAsync(new TaskItem() { Id = taskId });
+
+            var taskService = new TaskService(taskRepositoryMock.Object);
+
+            var task = await taskService.UpdateTask(taskId, item);
+
+            Assert.IsNotNull(task);
+            Assert.AreEqual(item.Title, task.Title);
+            Assert.AreEqual(item.Description, task.Description);
+            Assert.AreEqual(item.Status, task.Status);
+
+            Assert.AreEqual(taskId, task.Id);
+
+            taskRepositoryMock.Verify(x => x.GetById(taskId));
+            taskRepositoryMock.Verify(r => r.Update(
+                It.Is<TaskItem>(t => t.Title == item.Title && t.Description == item.Description)
+            ), Times.Once);
+
+        }
     }
 }
