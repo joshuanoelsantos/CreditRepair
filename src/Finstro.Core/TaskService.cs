@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Finstro.Core
 {
-    public class TaskService
+    public class TaskService : ITaskService
     {
         private readonly ITaskRepository _taskRepository;
 
