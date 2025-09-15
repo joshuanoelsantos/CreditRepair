@@ -75,7 +75,7 @@ namespace Finstro.Core.UnitTests
         [DataTestMethod]
         [DataRow(0, false)]
         [DataRow(3, false)]
-        public async Task UpdateTask_ShouldValidatePassedStatus(int status, bool valid)
+        public async Task UpdateTask_WhenInvalidStatus_ShouldThrowException(int status, bool valid)
         {
             var item = new UpdateTaskDto()
             {
@@ -91,6 +91,26 @@ namespace Finstro.Core.UnitTests
             var taskService = new TaskService(taskRepositoryMock.Object);
 
             await Assert.ThrowsExceptionAsync<DomainValidationException>(() => taskService.UpdateTask(taskId, item));
+        }
+
+        [TestMethod]
+        public async Task UpdateTask_WhenTaskDoesNotExists_ShouldThrowException()
+        {
+            var item = new UpdateTaskDto()
+            {
+                Title = "Test Title",
+                Description = "Test Description",
+                Status = 2
+            };
+
+            Guid taskId = Guid.NewGuid();
+
+            var taskRepositoryMock = new Mock<ITaskRepository>();
+            taskRepositoryMock.Setup(x => x.GetById(taskId)).ReturnsAsync(() => null);
+
+            var taskService = new TaskService(taskRepositoryMock.Object);
+
+            await Assert.ThrowsExceptionAsync<EntityNotFoundException>(() => taskService.UpdateTask(taskId, item));
         }
 
         [DataTestMethod]
@@ -113,6 +133,26 @@ namespace Finstro.Core.UnitTests
             {
                 await taskService.GetFilteredTasks(status);
             }
+        }
+
+        [TestMethod]
+        public async Task GetTaskById_WhenTaskDoesNotExists_ShouldThrowException()
+        {
+            var item = new UpdateTaskDto()
+            {
+                Title = "Test Title",
+                Description = "Test Description",
+                Status = 2
+            };
+
+            Guid taskId = Guid.NewGuid();
+
+            var taskRepositoryMock = new Mock<ITaskRepository>();
+            taskRepositoryMock.Setup(x => x.GetById(taskId)).ReturnsAsync(() => null);
+
+            var taskService = new TaskService(taskRepositoryMock.Object);
+
+            await Assert.ThrowsExceptionAsync<EntityNotFoundException>(() => taskService.GetTaskById(taskId));
         }
     }
 }

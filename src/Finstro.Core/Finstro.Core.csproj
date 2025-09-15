@@ -45,6 +45,7 @@
     <Compile Include="Dtos\CreateTaskDto.cs" />
     <Compile Include="Enums\TaskStatus.cs" />
     <Compile Include="Exceptions\DomainValidationException.cs" />
+    <Compile Include="Exceptions\EntityNotFoundException.cs" />
     <Compile Include="Interfaces\ITaskRepository.cs" />
     <Compile Include="Models\TaskItem.cs" />
     <Compile Include="TaskService.cs" />

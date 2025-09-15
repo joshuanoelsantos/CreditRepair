@@ -36,7 +36,14 @@ namespace Finstro.Core
 
         public async Task<TaskItem> GetTaskById(Guid id)
         {
-            return await _taskRepository.GetById(id);
+            var task = await _taskRepository.GetById(id);
+
+            if (task is null)
+            {
+                throw new EntityNotFoundException(nameof(TaskItem));
+            }
+
+            return task;
         }
 
         public async Task<TaskItem> UpdateTask(Guid id, UpdateTaskDto dto)
@@ -67,7 +74,7 @@ namespace Finstro.Core
         {
             if (!Enum.IsDefined(typeof(Enums.TaskStatus), status))
             {
-                throw new DomainValidationException($"Invalid value for TaskStatus");
+                throw new DomainValidationException($"Invalid value for {nameof(TaskItem.Status)}");
             }
         }
     }
