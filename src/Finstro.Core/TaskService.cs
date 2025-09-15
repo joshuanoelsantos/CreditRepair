@@ -70,6 +70,11 @@ namespace Finstro.Core
             return await _taskRepository.GetFilteredTasks(taskStatus);
         }
 
+        public async Task Delete(Guid id)
+        {
+            await _taskRepository.Delete(id);
+        }
+
         private void ValidateTaskStatus(int status)
         {
             if (!Enum.IsDefined(typeof(Enums.TaskStatus), status))
