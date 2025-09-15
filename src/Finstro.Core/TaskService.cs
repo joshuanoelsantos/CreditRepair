@@ -1,4 +1,5 @@
 ﻿using Finstro.Core.Dtos;
+using Finstro.Core.Exceptions;
 using Finstro.Core.Interfaces;
 using Finstro.Core.Models;
 using System;
@@ -40,15 +41,34 @@ namespace Finstro.Core
 
         public async Task<TaskItem> UpdateTask(Guid id, UpdateTaskDto dto)
         {
+            ValidateTaskStatus(dto.Status);
+
             var task = await GetTaskById(id);
 
             task.Title = dto.Title;
             task.Description = dto.Description;
-            task.Status = dto.Status;
+            task.Status = (Enums.TaskStatus)dto.Status;
 
             await _taskRepository.Update(task);
 
             return task;
+        }
+
+        public async Task<TaskItem> GetFilteredTasks(int status)
+        {
+            ValidateTaskStatus(status);
+
+            var taskStatus = (Enums.TaskStatus)status;
+
+            return await _taskRepository.GetFilteredTasks(taskStatus);
+        }
+
+        private void ValidateTaskStatus(int status)
+        {
+            if (!Enum.IsDefined(typeof(Enums.TaskStatus), status))
+            {
+                throw new DomainValidationException($"Invalid value for TaskStatus");
+            }
         }
     }
 }

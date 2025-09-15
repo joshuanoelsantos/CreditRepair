@@ -1,11 +1,9 @@
-﻿using Finstro.Core.Enums;
-
-namespace Finstro.Core.Dtos
+﻿namespace Finstro.Core.Dtos
 {
     public class UpdateTaskDto
     {
         public string Title { get; set; }
         public string Description { get; set; }
-        public TaskStatus Status { get; set; }
+        public int Status { get; set; }
     }
 }

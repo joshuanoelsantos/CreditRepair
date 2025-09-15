@@ -1,4 +1,5 @@
 ﻿using Finstro.Core.Dtos;
+using Finstro.Core.Exceptions;
 using Finstro.Core.Interfaces;
 using Finstro.Core.Models;
 using Moq;
@@ -9,7 +10,7 @@ namespace Finstro.Core.UnitTests
     public sealed class TaskServiceTests
     {
         [TestMethod]
-        public async Task WhenCreateTask_ShouldSaveCorrectData()
+        public async Task CreateTask_ShouldSaveCorrectData()
         {
             var item = new CreateTaskDto()
             {
@@ -39,13 +40,13 @@ namespace Finstro.Core.UnitTests
 
 
         [TestMethod]
-        public async Task WhenUpdateTask_ShouldSaveCorrectData()
+        public async Task UpdateTask_ShouldSaveCorrectData()
         {
             var item = new UpdateTaskDto()
             {
                 Title = "Test Title",
                 Description = "Test Description",
-                Status = Enums.TaskStatus.Done
+                Status = 2
             };
 
             Guid taskId = Guid.NewGuid();
@@ -60,7 +61,7 @@ namespace Finstro.Core.UnitTests
             Assert.IsNotNull(task);
             Assert.AreEqual(item.Title, task.Title);
             Assert.AreEqual(item.Description, task.Description);
-            Assert.AreEqual(item.Status, task.Status);
+            Assert.AreEqual(item.Status, (int)task.Status);
 
             Assert.AreEqual(taskId, task.Id);
 
@@ -69,6 +70,49 @@ namespace Finstro.Core.UnitTests
                 It.Is<TaskItem>(t => t.Title == item.Title && t.Description == item.Description)
             ), Times.Once);
 
+        }
+
+        [DataTestMethod]
+        [DataRow(0, false)]
+        [DataRow(3, false)]
+        public async Task UpdateTask_ShouldValidatePassedStatus(int status, bool valid)
+        {
+            var item = new UpdateTaskDto()
+            {
+                Title = "Test Title",
+                Description = "Test Description",
+                Status = status
+            };
+            Guid taskId = Guid.NewGuid();
+
+            var taskRepositoryMock = new Mock<ITaskRepository>();
+            taskRepositoryMock.Setup(x => x.GetById(taskId)).ReturnsAsync(new TaskItem() { Id = taskId });
+
+            var taskService = new TaskService(taskRepositoryMock.Object);
+
+            await Assert.ThrowsExceptionAsync<DomainValidationException>(() => taskService.UpdateTask(taskId, item));
+        }
+
+        [DataTestMethod]
+        [DataRow(0, false)]
+        [DataRow(1, true)]
+        [DataRow(2, true)]
+        [DataRow(3, false)]
+        public async Task GetFilteredTasks_ShouldValidatePassedStatus(int status, bool valid)
+        {
+
+            var taskRepositoryMock = new Mock<ITaskRepository>();
+
+            var taskService = new TaskService(taskRepositoryMock.Object);
+
+            if (!valid)
+            {
+                await Assert.ThrowsExceptionAsync<DomainValidationException>(() => taskService.GetFilteredTasks(status));
+            }
+            else
+            {
+                await taskService.GetFilteredTasks(status);
+            }
         }
     }
 }

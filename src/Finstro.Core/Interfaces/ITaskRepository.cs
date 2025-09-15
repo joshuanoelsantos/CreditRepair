@@ -9,5 +9,7 @@ namespace Finstro.Core.Interfaces
         Task Create(TaskItem item);
         Task<TaskItem> GetById(Guid id);
         Task Update(TaskItem item);
+        Task<TaskItem> GetFilteredTasks(Enums.TaskStatus taskStatus);
+
     }
 }
