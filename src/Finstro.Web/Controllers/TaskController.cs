@@ -1,5 +1,6 @@
 ﻿using Finstro.Core.Interfaces;
 using System;
+using System.Threading.Tasks;
 using System.Web.Http;
 
 namespace Finstro.Web.Controllers
@@ -16,16 +17,16 @@ namespace Finstro.Web.Controllers
 
         [HttpGet]
         [Route("{id:guid}")]
-        public IHttpActionResult Get(Guid id)
+        public async Task<IHttpActionResult> Get(Guid id)
         {
-            return Ok(_taskService.GetTaskById(id));
+            return Ok(await _taskService.GetTaskById(id));
         }
 
         [HttpGet]
         [Route("status/{status:int}")]
-        public IHttpActionResult GetFilteredTasks(int status)
+        public async Task<IHttpActionResult> GetFilteredTasks(int status)
         {
-            return Ok(_taskService.GetFilteredTasks(status));
+            return Ok(await _taskService.GetFilteredTasks(status));
         }
     }
 }
