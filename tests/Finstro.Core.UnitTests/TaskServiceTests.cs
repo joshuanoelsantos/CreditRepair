@@ -72,6 +72,22 @@ namespace Finstro.Core.UnitTests
 
         }
 
+        [TestMethod]
+        public async Task CreateTask_WhenTitleIsEmpty_ShouldThrowException()
+        {
+            var item = new CreateTaskModel()
+            {
+                Title = "",
+                Description = "Test Description",
+            };
+
+            var taskRepositoryMock = new Mock<ITaskRepository>();
+
+            var taskService = new TaskService(taskRepositoryMock.Object);
+
+            await Assert.ThrowsExceptionAsync<DomainValidationException>(() => taskService.CreateTask(item));
+        }
+
         [DataTestMethod]
         [DataRow(0, false)]
         [DataRow(3, false)]
@@ -86,7 +102,6 @@ namespace Finstro.Core.UnitTests
             Guid taskId = Guid.NewGuid();
 
             var taskRepositoryMock = new Mock<ITaskRepository>();
-            taskRepositoryMock.Setup(x => x.GetById(taskId)).ReturnsAsync(new TaskItem() { Id = taskId });
 
             var taskService = new TaskService(taskRepositoryMock.Object);
 
