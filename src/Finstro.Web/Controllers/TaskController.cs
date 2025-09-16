@@ -9,7 +9,7 @@ using System.Web.Http;
 
 namespace Finstro.Web.Controllers
 {
-    [RoutePrefix("api/task")]
+    [RoutePrefix("api/tasksas")]
     public class TaskController : ApiController
     {
         private readonly ITaskService _taskService;

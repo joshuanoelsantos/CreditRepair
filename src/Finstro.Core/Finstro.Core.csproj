@@ -46,6 +46,7 @@
     <Compile Include="Enums\TaskStatus.cs" />
     <Compile Include="Exceptions\DomainValidationException.cs" />
     <Compile Include="Exceptions\EntityNotFoundException.cs" />
+    <Compile Include="Interfaces\IRepository.cs" />
     <Compile Include="Interfaces\ITaskRepository.cs" />
     <Compile Include="Interfaces\ITaskService.cs" />
     <Compile Include="Entities\TaskItem.cs" />

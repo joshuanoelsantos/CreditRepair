@@ -4,6 +4,7 @@ using AutoMapper;
 using Finstro.Core;
 using Finstro.Core.Interfaces;
 using Finstro.Core.Models;
+using Finstro.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,6 +34,7 @@ namespace Finstro.Web
 
             // Register ITaskRepository implementation
             builder.RegisterType<TaskRepository>().As<ITaskRepository>().SingleInstance();
+            //builder.RegisterType<InMemoryTaskRepository>().As<ITaskRepository>().SingleInstance();
             builder.RegisterType<TaskService>().As<ITaskService>().InstancePerLifetimeScope();
 
             var container = builder.Build();
@@ -41,7 +43,7 @@ namespace Finstro.Web
         }
     }
 
-    public class TaskRepository : ITaskRepository
+    public class InMemoryTaskRepository : ITaskRepository
     {
         private List<TaskItem> _tasks = new List<TaskItem>();
         public Task Create(TaskItem item)

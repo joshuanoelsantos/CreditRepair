@@ -194,6 +194,10 @@
       <Project>{5b16c0bd-a885-4a1c-b651-9b6079907847}</Project>
       <Name>Finstro.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Finstro.Infrastructure\Finstro.Infrastructure.csproj">
+      <Project>{3bd9e046-8bce-4182-9c70-8fc7e0c7a285}</Project>
+      <Name>Finstro.Infrastructure</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
