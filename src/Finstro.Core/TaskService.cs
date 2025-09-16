@@ -3,6 +3,7 @@ using Finstro.Core.Exceptions;
 using Finstro.Core.Interfaces;
 using Finstro.Core.Models;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Finstro.Core
@@ -18,6 +19,8 @@ namespace Finstro.Core
 
         public async Task<TaskItem> CreateTask(CreateTaskDto dto)
         {
+            if (dto is null) throw new DomainValidationException("Invalid task.");
+
             var item = new TaskItem()
             {
                 Id = Guid.NewGuid(),
@@ -48,6 +51,8 @@ namespace Finstro.Core
 
         public async Task<TaskItem> UpdateTask(Guid id, UpdateTaskDto dto)
         {
+            if (dto is null) throw new DomainValidationException("Invalid task.");
+
             ValidateTaskStatus(dto.Status);
 
             var task = await GetTaskById(id);
@@ -61,17 +66,29 @@ namespace Finstro.Core
             return task;
         }
 
-        public async Task<TaskItem> GetFilteredTasks(int status)
+        public async Task<List<TaskItem>> GetAll()
+        {
+            return await _taskRepository.GetAll();
+        }
+
+        public async Task<List<TaskItem>> GetFilteredTasks(int status)
         {
             ValidateTaskStatus(status);
 
             var taskStatus = (Enums.TaskStatus)status;
 
-            return await _taskRepository.GetFilteredTasks(taskStatus);
+            return await _taskRepository.GetByStatus(taskStatus);
         }
 
-        public async Task Delete(Guid id)
+        public async Task DeleteTask(Guid id)
         {
+            var task = await _taskRepository.GetById(id);
+
+            if (task is null)
+            {
+                throw new EntityNotFoundException(nameof(TaskItem));
+            }
+
             await _taskRepository.Delete(id);
         }
 

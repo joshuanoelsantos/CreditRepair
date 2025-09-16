@@ -5,6 +5,7 @@ using Finstro.Core.Interfaces;
 using Finstro.Core.Models;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Web.Http;
@@ -21,7 +22,7 @@ namespace Finstro.Web
             builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
 
             // Register ITaskRepository implementation
-            builder.RegisterType<TaskRepository>().As<ITaskRepository>().InstancePerLifetimeScope();
+            builder.RegisterType<TaskRepository>().As<ITaskRepository>().SingleInstance();
             builder.RegisterType<TaskService>().As<ITaskService>().InstancePerLifetimeScope();
 
             var container = builder.Build();
@@ -32,43 +33,47 @@ namespace Finstro.Web
 
     public class TaskRepository : ITaskRepository
     {
+        private List<TaskItem> _tasks = new List<TaskItem>();
         public Task Create(TaskItem item)
         {
             // TODO: Implement database logic
+            _tasks.Add(item);
+
             return Task.CompletedTask;
         }
 
-        public Task Delete(Guid id)
+        public async Task Delete(Guid id)
         {
             // TODO: Implement database logic
-            return Task.CompletedTask;
+            var task = await GetById(id);
+            _tasks.Remove(task);
+        }
+
+        public Task<List<TaskItem>> GetAll()
+        {
+            return Task.FromResult(_tasks);
         }
 
         public Task<TaskItem> GetById(Guid id)
         {
             // TODO: Implement database logic
-            return Task.FromResult(new TaskItem { Id = id, Title = "Sample Task", Status = Core.Enums.TaskStatus.Done });
+            return Task.FromResult(_tasks.FirstOrDefault(x => x.Id == id));
         }
 
-        public Task<IEnumerable<TaskItem>> GetFilteredTasks(Core.Enums.TaskStatus taskStatus)
+        public Task<List<TaskItem>> GetByStatus(Core.Enums.TaskStatus taskStatus)
         {
             // TODO: Implement database logic
-            var tasks = new List<TaskItem>
-            {
-                new TaskItem { Id = Guid.NewGuid(), Title = "Sample Task", Status = taskStatus }
-            };
-            return Task.FromResult<IEnumerable<TaskItem>>(tasks);
+            return Task.FromResult(_tasks.Where(x => x.Status == taskStatus).ToList());
         }
 
-        public Task Update(TaskItem item)
+        public async Task Update(TaskItem item)
         {
             // TODO: Implement database logic
-            return Task.CompletedTask;
-        }
+            var task = await GetById(item.Id);
 
-        Task<TaskItem> ITaskRepository.GetFilteredTasks(Core.Enums.TaskStatus taskStatus)
-        {
-            throw new NotImplementedException();
+            task.Title = item.Title;
+            task.Description = item.Description;
+            task.Status = item.Status;
         }
     }
 }

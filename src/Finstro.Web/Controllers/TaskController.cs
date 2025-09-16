@@ -1,4 +1,5 @@
-﻿using Finstro.Core.Interfaces;
+﻿using Finstro.Core.Dtos;
+using Finstro.Core.Interfaces;
 using System;
 using System.Threading.Tasks;
 using System.Web.Http;
@@ -16,10 +17,37 @@ namespace Finstro.Web.Controllers
         }
 
         [HttpGet]
+        public async Task<IHttpActionResult> Get()
+        {
+            return Ok(await _taskService.GetAll());
+        }
+
+        [HttpGet]
         [Route("{id:guid}")]
         public async Task<IHttpActionResult> Get(Guid id)
         {
             return Ok(await _taskService.GetTaskById(id));
+        }
+
+        [HttpPost]
+        public async Task<IHttpActionResult> Create(CreateTaskDto item)
+        {
+            return Ok(await _taskService.CreateTask(item));
+        }
+
+        [HttpPut]
+        [Route("{id:guid}")]
+        public async Task<IHttpActionResult> Update(Guid id, UpdateTaskDto item)
+        {
+            return Ok(await _taskService.UpdateTask(id, item));
+        }
+
+        [HttpDelete]
+        [Route("{id:guid}")]
+        public async Task<IHttpActionResult> Delete(Guid id)
+        {
+            await _taskService.DeleteTask(id);
+            return Ok();
         }
 
         [HttpGet]

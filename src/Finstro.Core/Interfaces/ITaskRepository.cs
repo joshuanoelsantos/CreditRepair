@@ -1,15 +1,17 @@
 ﻿using Finstro.Core.Models;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Finstro.Core.Interfaces
 {
     public interface ITaskRepository
     {
-        Task Create(TaskItem item);
+        Task<List<TaskItem>> GetAll();
         Task<TaskItem> GetById(Guid id);
+        Task Create(TaskItem item);
         Task Update(TaskItem item);
-        Task<TaskItem> GetFilteredTasks(Enums.TaskStatus taskStatus);
         Task Delete(Guid id);
+        Task<List<TaskItem>> GetByStatus(Enums.TaskStatus taskStatus);
     }
 }
