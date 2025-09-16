@@ -33,7 +33,7 @@ namespace CreditRepair.Web
 
 
             // Register ITaskRepository implementation
-            builder.RegisterType<TaskRepository>().As<ITaskRepository>().SingleInstance();
+            builder.RegisterType<TaskRepository>().As<ITaskRepository>().InstancePerLifetimeScope();
             //builder.RegisterType<InMemoryTaskRepository>().As<ITaskRepository>().SingleInstance();
             builder.RegisterType<TaskService>().As<ITaskService>().InstancePerLifetimeScope();
 
