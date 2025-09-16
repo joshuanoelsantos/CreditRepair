@@ -20,17 +20,13 @@ namespace Finstro.Core
         public async Task<TaskItem> CreateTask(CreateTaskModel dto)
         {
             if (dto is null) throw new DomainValidationException("Invalid task.");
-            if (string.IsNullOrWhiteSpace(dto.Title)) throw new DomainValidationException("Title cannot be empty.");
 
             var item = new TaskItem()
             {
-                Id = Guid.NewGuid(),
-
                 Title = dto.Title,
                 Description = dto.Description,
 
                 Status = Enums.TaskStatus.Pending,
-                CreatedAt = DateTime.Now,
             };
 
             await _taskRepository.Create(item);

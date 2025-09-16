@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using Finstro.Web.App_Start;
 using System.Web.Http;
 
 namespace Finstro.Web
@@ -19,6 +17,8 @@ namespace Finstro.Web
                 routeTemplate: "api/{controller}/{id}",
                 defaults: new { id = RouteParameter.Optional }
             );
+
+            config.Filters.Add(new GlobalExceptionFilter());
         }
     }
 }

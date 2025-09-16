@@ -49,10 +49,11 @@ namespace Finstro.Core.UnitTests
                 Status = 2
             };
 
-            Guid taskId = Guid.NewGuid();
+            var taskItem = new TaskItem();
+            Guid taskId = taskItem.Id;
 
             var taskRepositoryMock = new Mock<ITaskRepository>();
-            taskRepositoryMock.Setup(x => x.GetById(taskId)).ReturnsAsync(new TaskItem() { Id = taskId });
+            taskRepositoryMock.Setup(x => x.GetById(taskId)).ReturnsAsync(taskItem);
 
             var taskService = new TaskService(taskRepositoryMock.Object);
 
