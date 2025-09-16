@@ -17,7 +17,7 @@ namespace Finstro.Core
             _taskRepository = taskRepository;
         }
 
-        public async Task<TaskItem> CreateTask(CreateTaskDto dto)
+        public async Task<TaskItem> CreateTask(CreateTaskModel dto)
         {
             if (dto is null) throw new DomainValidationException("Invalid task.");
 
@@ -49,7 +49,7 @@ namespace Finstro.Core
             return task;
         }
 
-        public async Task<TaskItem> UpdateTask(Guid id, UpdateTaskDto dto)
+        public async Task<TaskItem> UpdateTask(Guid id, UpdateTaskModel dto)
         {
             if (dto is null) throw new DomainValidationException("Invalid task.");
 

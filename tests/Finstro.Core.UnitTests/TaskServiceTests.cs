@@ -12,7 +12,7 @@ namespace Finstro.Core.UnitTests
         [TestMethod]
         public async Task CreateTask_ShouldSaveCorrectData()
         {
-            var item = new CreateTaskDto()
+            var item = new CreateTaskModel()
             {
                 Title = "Test Title",
                 Description = "Test Description",
@@ -42,7 +42,7 @@ namespace Finstro.Core.UnitTests
         [TestMethod]
         public async Task UpdateTask_ShouldSaveCorrectData()
         {
-            var item = new UpdateTaskDto()
+            var item = new UpdateTaskModel()
             {
                 Title = "Test Title",
                 Description = "Test Description",
@@ -77,7 +77,7 @@ namespace Finstro.Core.UnitTests
         [DataRow(3, false)]
         public async Task UpdateTask_WhenInvalidStatus_ShouldThrowException(int status, bool valid)
         {
-            var item = new UpdateTaskDto()
+            var item = new UpdateTaskModel()
             {
                 Title = "Test Title",
                 Description = "Test Description",
@@ -96,7 +96,7 @@ namespace Finstro.Core.UnitTests
         [TestMethod]
         public async Task UpdateTask_WhenTaskDoesNotExists_ShouldThrowException()
         {
-            var item = new UpdateTaskDto()
+            var item = new UpdateTaskModel()
             {
                 Title = "Test Title",
                 Description = "Test Description",
@@ -138,7 +138,7 @@ namespace Finstro.Core.UnitTests
         [TestMethod]
         public async Task GetTaskById_WhenTaskDoesNotExists_ShouldThrowException()
         {
-            var item = new UpdateTaskDto()
+            var item = new UpdateTaskModel()
             {
                 Title = "Test Title",
                 Description = "Test Description",

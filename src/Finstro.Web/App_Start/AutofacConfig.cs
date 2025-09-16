@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using Autofac.Integration.WebApi;
+using AutoMapper;
 using Finstro.Core;
 using Finstro.Core.Interfaces;
 using Finstro.Core.Models;
@@ -20,6 +21,15 @@ namespace Finstro.Web
 
             // Register Web API controllers
             builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
+
+            // Register AutoMapper
+            var mapperConfig = new MapperConfiguration(cfg =>
+            {
+                cfg.AddProfile<MappingProfile>();
+            });
+            builder.RegisterInstance(mapperConfig).As<IConfigurationProvider>().SingleInstance();
+            builder.Register(c => new Mapper(c.Resolve<IConfigurationProvider>())).As<IMapper>().InstancePerLifetimeScope();
+
 
             // Register ITaskRepository implementation
             builder.RegisterType<TaskRepository>().As<ITaskRepository>().SingleInstance();

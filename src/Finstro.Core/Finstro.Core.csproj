@@ -41,14 +41,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Dtos\UpdateTaskDto.cs" />
-    <Compile Include="Dtos\CreateTaskDto.cs" />
+    <Compile Include="Dtos\UpdateTaskModel.cs" />
+    <Compile Include="Dtos\CreateTaskModel.cs" />
     <Compile Include="Enums\TaskStatus.cs" />
     <Compile Include="Exceptions\DomainValidationException.cs" />
     <Compile Include="Exceptions\EntityNotFoundException.cs" />
     <Compile Include="Interfaces\ITaskRepository.cs" />
     <Compile Include="Interfaces\ITaskService.cs" />
-    <Compile Include="Models\TaskItem.cs" />
+    <Compile Include="Entities\TaskItem.cs" />
     <Compile Include="TaskService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

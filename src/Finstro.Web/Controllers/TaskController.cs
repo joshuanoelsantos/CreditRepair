@@ -1,6 +1,9 @@
-﻿using Finstro.Core.Dtos;
+﻿using AutoMapper;
+using Finstro.Core.Dtos;
 using Finstro.Core.Interfaces;
+using Finstro.Web.Dtos;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Web.Http;
 
@@ -10,16 +13,19 @@ namespace Finstro.Web.Controllers
     public class TaskController : ApiController
     {
         private readonly ITaskService _taskService;
+        private readonly IMapper _mapper;
 
-        public TaskController(ITaskService taskRepository)
+        public TaskController(ITaskService taskRepository, IMapper mapper)
         {
             _taskService = taskRepository;
+            _mapper = mapper;
         }
 
         [HttpGet]
         public async Task<IHttpActionResult> Get()
         {
-            return Ok(await _taskService.GetAll());
+            var tasks = await _taskService.GetAll();
+            return Ok(_mapper.Map<List<TaskDto>>(tasks));
         }
 
         [HttpGet]
@@ -32,14 +38,23 @@ namespace Finstro.Web.Controllers
         [HttpPost]
         public async Task<IHttpActionResult> Create(CreateTaskDto item)
         {
-            return Ok(await _taskService.CreateTask(item));
+            if (item == null)
+                return BadRequest("Task data is required");
+
+            var createTaskModel = _mapper.Map<CreateTaskModel>(item);
+            return Ok(await _taskService.CreateTask(createTaskModel));
         }
 
         [HttpPut]
         [Route("{id:guid}")]
         public async Task<IHttpActionResult> Update(Guid id, UpdateTaskDto item)
         {
-            return Ok(await _taskService.UpdateTask(id, item));
+            if (item == null)
+                return BadRequest("Task data is required");
+
+            var updateTaskModel = _mapper.Map<UpdateTaskModel>(item);
+
+            return Ok(await _taskService.UpdateTask(id, updateTaskModel));
         }
 
         [HttpDelete]
@@ -54,7 +69,8 @@ namespace Finstro.Web.Controllers
         [Route("status/{status:int}")]
         public async Task<IHttpActionResult> GetFilteredTasks(int status)
         {
-            return Ok(await _taskService.GetFilteredTasks(status));
+            var tasks = await _taskService.GetFilteredTasks(status);
+            return Ok(_mapper.Map<List<TaskDto>>(tasks));
         }
     }
 }

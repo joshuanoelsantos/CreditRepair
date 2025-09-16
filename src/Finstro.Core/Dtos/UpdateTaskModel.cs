@@ -1,6 +1,6 @@
 ﻿namespace Finstro.Core.Dtos
 {
-    public class UpdateTaskDto
+    public class UpdateTaskModel
     {
         public string Title { get; set; }
         public string Description { get; set; }
